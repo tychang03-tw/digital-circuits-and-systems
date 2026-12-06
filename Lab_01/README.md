@@ -20,7 +20,7 @@
 
 ## 驗證
 
-testbench 內寫了一個獨立於設計的 golden model（明確補 0 擴成 5 bit 再相加，避免位寬截斷），窮舉全部 2<sup>16</sup> = 65,536 種輸入逐一比對，錯誤時印出輸入、實際輸出與預期值。模擬結果全部通過（`ALL 65536 PATTERNS PASS`）。
+testbench 另外寫了一段計算正確答案的程式（golden model），把全部 65,536 種輸入都跑一遍，逐一和電路的輸出比對。結果全部正確（`ALL 65536 PATTERNS PASS`）。
 
 程式：[`tb_Comb.sv`](tb_Comb.sv)
 

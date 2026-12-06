@@ -29,7 +29,7 @@
 
 ## 驗證
 
-[`TESTBENCH.sv`](TESTBENCH.sv) 連接 `Timer` 與測資模組 `PATTERN`，以 500 筆隨機目標值檢查 `out_valid` 的觸發時間。
+用測資 `PATTERN.sv` 隨機產生 500 個目標值，檢查每一次 `out_valid` 是否在正確的時間拉高。結果全部正確。
 
 <p align="center">
   <img src="figures/waveform.jpg" width="800" alt="Timer 的模擬波形">
