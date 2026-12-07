@@ -22,14 +22,19 @@
 <p align="center">
   <img src="figures/Lab03_block_diagram.png" width="700" alt="Maxmin 的方塊圖">
   <br>
-  自行繪製的方塊圖
+  Block Diagram
 </p>
+
+<details>
+<summary>Vivado RTL Schematic</summary>
 
 <p align="center">
   <img src="figures/schematic.jpg" width="800" alt="Maxmin 的 RTL Schematic">
   <br>
   Vivado RTL Schematic：上下兩排各為比較器 + MUX + 暫存器，分別追蹤最大值與最小值；<code>out_max</code> 的 reset 值 0 使用 CLR 腳，<code>out_min</code> 的 reset 值 255 則使用 PRE（preset）腳；左上方的 <code>in_valid_d</code> 與 AND 閘負責產生 <code>out_valid</code>
 </p>
+
+</details>
 
 ## 驗證
 

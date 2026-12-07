@@ -24,14 +24,19 @@
 <p align="center">
   <img src="figures/Lab02_block_diagram.png" width="700" alt="Timer 的方塊圖">
   <br>
-  自行繪製的方塊圖
+  Block Diagram
 </p>
+
+<details>
+<summary>Vivado RTL Schematic</summary>
 
 <p align="center">
   <img src="figures/schematic.jpg" width="800" alt="Timer 的 RTL Schematic">
   <br>
   Vivado RTL Schematic：輸入端的 MUX 被合成為 <code>in_reg</code> 的 Clock Enable（<code>in_valid</code> 接 CE）；<code>cnt</code> 經加法器與 MUX 回授，<code>=</code> 與 <code>!=</code> 比較器經 AND 產生 <code>out_valid</code>
 </p>
+
+</details>
 
 ## 驗證
 

@@ -15,14 +15,19 @@
 <p align="center">
   <img src="figures/Lab01_block_diagram.png" width="700" alt="Comb 的方塊圖">
   <br>
-  自行繪製的方塊圖
+  Block Diagram
 </p>
+
+<details>
+<summary>Vivado RTL Schematic</summary>
 
 <p align="center">
   <img src="figures/schematic.jpg" width="800" alt="Comb 的 RTL Schematic">
   <br>
   Vivado RTL Schematic：四組位元運算 → 兩個加法器 → <code>&lt;=</code> 比較器控制兩個 MUX 排序輸出
 </p>
+
+</details>
 
 ## 驗證
 
