@@ -22,6 +22,12 @@
 程式：[`Timer.sv`](Timer.sv)
 
 <p align="center">
+  <img src="figures/Lab02_block_diagram.png" width="700" alt="Timer 的方塊圖">
+  <br>
+  自行繪製的方塊圖
+</p>
+
+<p align="center">
   <img src="figures/schematic.jpg" width="800" alt="Timer 的 RTL Schematic">
   <br>
   Vivado RTL Schematic：輸入端的 MUX 被合成為 <code>in_reg</code> 的 Clock Enable（<code>in_valid</code> 接 CE）；<code>cnt</code> 經加法器與 MUX 回授，<code>=</code> 與 <code>!=</code> 比較器經 AND 產生 <code>out_valid</code>
@@ -66,4 +72,4 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 | [`TESTBENCH.sv`](TESTBENCH.sv) | 連接 `Timer` 與 `PATTERN` 的 top module |
 | [`PATTERN.sv`](PATTERN.sv) | 隨機測資與答案檢查 |
 | [`timer.xdc`](timer.xdc) | 時脈約束（10 ns） |
-| [`figures/`](figures/) | RTL Schematic 與模擬波形截圖 |
+| [`figures/`](figures/) | 方塊圖、RTL Schematic 與模擬波形截圖 |

@@ -13,6 +13,12 @@
 程式：[`Comb.sv`](Comb.sv)
 
 <p align="center">
+  <img src="figures/Lab01_block_diagram.png" width="700" alt="Comb 的方塊圖">
+  <br>
+  自行繪製的方塊圖
+</p>
+
+<p align="center">
   <img src="figures/schematic.jpg" width="800" alt="Comb 的 RTL Schematic">
   <br>
   Vivado RTL Schematic：四組位元運算 → 兩個加法器 → <code>&lt;=</code> 比較器控制兩個 MUX 排序輸出
@@ -52,4 +58,4 @@ Vivado Implementation 後的資源使用量：
 |---|---|
 | [`Comb.sv`](Comb.sv) | 組合邏輯電路設計 |
 | [`tb_Comb.sv`](tb_Comb.sv) | testbench + golden model，窮舉全部輸入 |
-| [`figures/`](figures/) | RTL Schematic 與模擬波形截圖 |
+| [`figures/`](figures/) | 方塊圖、RTL Schematic 與模擬波形截圖 |
