@@ -41,19 +41,24 @@
 
 ## 實作結果
 
-Vivado Implementation 後的資源使用量：
+Vivado Implementation 後的結果（時脈約束 5 ns，即 200 MHz）：
 
-| 資源 | 使用量 |
+| 項目 | 結果 |
 |---|---|
 | LUT | 5 |
 | FF | 4（狀態 3 bit、`out` 1 bit） |
 | Latch | 0 |
 | IOB | 8（clk、rst_n、in_data、in_state_reset、3-bit out_cur_state、out） |
+| WNS（setup） | 4.197 ns |
+| WHS（hold） | 0.213 ns |
+
+時序全部符合，沒有失敗的路徑。
 
 ## 執行方式
 
 - 編譯 `Seq.sv`、`PATTERN.sv`、`TESTBENCH.sv`，top module 為 `TESTBENCH`。
 - 全部通過時會印出 `You have passed all patterns!`。
+- 跑 Implementation 時加入約束檔 `seq.xdc`（時脈週期 5 ns）。
 
 ## 檔案列表
 
@@ -62,4 +67,5 @@ Vivado Implementation 後的資源使用量：
 | [`Seq.sv`](Seq.sv) | FSM 電路設計 |
 | [`TESTBENCH.sv`](TESTBENCH.sv) | 連接 `Seq` 與 `PATTERN` 的 top module |
 | [`PATTERN.sv`](PATTERN.sv) | 隨機測資與答案檢查 |
+| [`seq.xdc`](seq.xdc) | 時脈約束（5 ns） |
 | [`figures/`](figures/) | 狀態圖與模擬波形截圖 |
