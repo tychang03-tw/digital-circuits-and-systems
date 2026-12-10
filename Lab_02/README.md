@@ -43,10 +43,8 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 
 | 項目 | 結果 |
 |---|---|
-| LUT | 7 |
 | FF | 10（目標值、計數值各 5 bit） |
 | Latch | 0 |
-| IOB | 9（clk、rst_n、in_valid、5-bit in、out_valid） |
 | WNS（setup） | 8.995 ns |
 | WHS（hold） | 0.192 ns |
 

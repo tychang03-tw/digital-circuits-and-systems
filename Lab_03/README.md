@@ -41,10 +41,8 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 
 | 項目 | 結果 |
 |---|---|
-| LUT | 19 |
 | FF | 19（程式中 18 個：`out_max` 8、`out_min` 8、`in_valid_d` 1、`out_valid` 1；另 1 個是 Vivado 自動複製的 `out_valid`） |
 | Latch | 0 |
-| IOB | 28（clk、rst_n、in_valid、8-bit in_num、8-bit out_max、8-bit out_min、out_valid） |
 | WNS（setup） | 7.349 ns |
 | WHS（hold） | 0.197 ns |
 
