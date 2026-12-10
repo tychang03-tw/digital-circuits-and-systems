@@ -4,19 +4,20 @@
 
 ## 設計
 
-輸入四個 4-bit 數字 `in_num0`～`in_num3`，輸出兩個 5-bit 數字並由小到大排序：
-
-1. 四組位元運算：`in_num0 XNOR in_num1`、`in_num1 OR in_num3`、`in_num0 AND in_num2`、`in_num2 XOR in_num3`
-2. 兩兩相加，得到兩個 5-bit 的和
-3. 比較兩個和，較小者輸出到 `out_num0`，較大者輸出到 `out_num1`
-
-程式：[`Comb.sv`](Comb.sv)
+四個 4-bit 輸入先做四組位元運算（XNOR、OR、AND、XOR），兩兩相加得到兩個 5-bit 的和，再比較大小，較小者輸出到 `out_num0`、較大者輸出到 `out_num1`。
 
 <p align="center">
   <img src="figures/Lab01_block_diagram.png" width="700" alt="Comb 的方塊圖">
   <br>
   Block Diagram
 </p>
+
+**實作重點**
+
+- **加法結果用 5 bit 存**，保留進位（兩個 4-bit 相加最大是 30）。
+- **全部用 `assign` 寫成純組合邏輯**，不會產生 Latch。
+
+程式：[`Comb.sv`](Comb.sv)
 
 ## 驗證
 

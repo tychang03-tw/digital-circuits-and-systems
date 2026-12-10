@@ -4,26 +4,20 @@
 
 ## 設計
 
-`in_valid` 為 1 時，每個 cycle 讀入一個 8-bit 數字 `in_num`，與目前的最大值、最小值比較並更新。`in_valid` 結束後輸出結果，接著把最大值、最小值清回初始值（0 與 255），準備下一組資料。
-
-| 元件 | 功能 |
-|---|---|
-| 上排 Comparator（>）+ MUX | `in_num` 比目前最大值大時，選新的數字，否則維持原值 |
-| 上排 DFF | 存目前最大值（reset 為 0） |
-| 下排 Comparator（<）+ MUX | `in_num` 比目前最小值小時，選新的數字，否則維持原值 |
-| 下排 DFF | 存目前最小值（reset 為 255） |
-
-`out_valid` 的產生方式：
-
-- **多用一個 DFF 記住上一拍的 `in_valid`**，當上一拍是 1、這一拍是 0，就代表輸入剛結束，下一拍拉高 `out_valid`。
-
-程式：[`Maxmin.sv`](Maxmin.sv)
+`in_valid` 為 1 時，每個 cycle 讀入一個 8-bit `in_num`，與目前的最大值、最小值比較並更新；輸入結束後輸出結果。
 
 <p align="center">
   <img src="figures/Lab03_block_diagram.png" width="700" alt="Maxmin 的方塊圖">
   <br>
   Block Diagram
 </p>
+
+**實作重點**
+
+- **用一個 DFF 記住上一拍的 `in_valid`**，偵測到從 1 變 0 時，下一拍拉高 `out_valid`。
+- **`out_valid` 拉高時，同時把最大值、最小值清回 0 與 255**，下一組資料可以直接開始。
+
+程式：[`Maxmin.sv`](Maxmin.sv)
 
 ## 驗證
 

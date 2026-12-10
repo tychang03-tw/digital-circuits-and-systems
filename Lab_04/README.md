@@ -4,17 +4,21 @@
 
 ## 設計
 
-- **`in_state_reset` = 1** 時，不論目前狀態，下一個狀態都回到 S_0（同步 reset）；`rst_n` 則是非同步 reset。
-- **`out` 用暫存器輸出**：先用下一個狀態算出 `out`，再和狀態在同一個 clock 邊緣一起存進暫存器。這樣 `out` 和 `out_cur_state` 會在同一個 cycle 對齊，而且輸出不會有組合邏輯產生的突波（glitch）。
-- 每個分支都有給 `next_state` 值，不會產生 Latch。
-
-程式：[`Seq.sv`](Seq.sv)
+用 8 個狀態記錄目前累計收到幾個 0、是否收過 1，條件成立時進入 S_7。
 
 <p align="center">
   <img src="figures/Lab04_state_diagram.jpg" width="700" alt="Seq 的狀態圖">
   <br>
   State Diagram
 </p>
+
+**實作重點**
+
+- **`in_state_reset` = 1** 時，不論目前狀態，下一個狀態都回到 S_0（同步 reset）；`rst_n` 則是非同步 reset。
+- **`out` 用暫存器輸出**：先用下一個狀態算出 `out`，再和狀態在同一個 clock 邊緣一起存進暫存器。這樣 `out` 和 `out_cur_state` 會在同一個 cycle 對齊，而且輸出不會有組合邏輯產生的突波（glitch）。
+- **每個分支都有給 `next_state` 值**，不會產生 Latch。
+
+程式：[`Seq.sv`](Seq.sv)
 
 ## 驗證
 

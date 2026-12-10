@@ -4,28 +4,20 @@
 
 ## 設計
 
-`in_valid` 拉高時讀入 5-bit 目標值 `in`，接著每個 cycle 計數加 1，數到目標值時 `out_valid` 輸出 1。
-
-| 元件 | 功能 |
-|---|---|
-| Multiplexer | `in_valid` = 1 時選新的輸入，否則透過回授線保留原值 |
-| 上排 DFF | 存目標值（非同步 active-low reset） |
-| Counter | 計數值加 1；收到新輸入時歸零重新計數 |
-| 下排 DFF | 存目前計數值（非同步 active-low reset） |
-| Comparator | 計數值等於目標值時輸出 1 |
-
-實作時特別處理了兩個細節：
-
-- **收到新輸入時 counter 要歸零**，否則會接續上一筆的計數值。
-- **目標值為 0 時不觸發**：reset 後計數值與目標值都是 0，若不加這個條件，`out_valid` 會在還沒收到任何輸入時就誤觸發。
-
-程式：[`Timer.sv`](Timer.sv)
+`in_valid` 拉高時讀入 5-bit 目標值存進 `in_reg`，接著 `cnt` 每個 cycle 加 1，數到目標值時 `out_valid` 輸出 1。
 
 <p align="center">
   <img src="figures/Lab02_block_diagram.png" width="700" alt="Timer 的方塊圖">
   <br>
   Block Diagram
 </p>
+
+**實作重點**
+
+- **收到新輸入時 counter 歸零**，否則會接續上一筆的計數值。
+- **目標值為 0 時不觸發**：reset 後 `cnt` 與 `in_reg` 都是 0，若不加這個條件，`out_valid` 會在還沒收到任何輸入時就誤觸發。
+
+程式：[`Timer.sv`](Timer.sv)
 
 ## 驗證
 
