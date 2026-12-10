@@ -1,21 +1,8 @@
 # Lab 04 — Finite State Machine
 
-每個 cycle 輸入 1 bit 的 `in_data`，電路依此在 8 個狀態之間轉移，進入 S_7 時輸出 `out` = 1。`in_state_reset` 可在任何時候把狀態拉回 S_0。
+偵測輸入序列中**是否已累計出現至少 3 個 0 和至少 1 個 1**（順序不限、不需連續）。每個 cycle 輸入 1 bit 的 `in_data`，條件成立時進入 S_7，輸出 `out` = 1 並維持，直到 `in_state_reset` 把狀態拉回 S_0。
 
 ## 設計
-
-狀態轉移表：
-
-| 目前狀態 | `in_data` = 0 | `in_data` = 1 |
-|---|---|---|
-| S_0 | S_2 | S_1 |
-| S_1 | S_4 | S_1 |
-| S_2 | S_3 | S_4 |
-| S_3 | S_6 | S_5 |
-| S_4 | S_5 | S_4 |
-| S_5 | S_7 | S_5 |
-| S_6 | S_6 | S_7 |
-| S_7 | S_7 | S_7 |
 
 - **`in_state_reset` = 1** 時，不論目前狀態，下一個狀態都回到 S_0（同步 reset）；`rst_n` 則是非同步 reset。
 - **`out` 用暫存器輸出**：先用下一個狀態算出 `out`，再和狀態在同一個 clock 邊緣一起存進暫存器。這樣 `out` 和 `out_cur_state` 會在同一個 cycle 對齊，而且輸出不會有組合邏輯產生的突波（glitch）。
