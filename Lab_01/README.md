@@ -18,22 +18,11 @@
   Block Diagram
 </p>
 
-<details>
-<summary>Vivado RTL Schematic</summary>
-
-<p align="center">
-  <img src="figures/schematic.jpg" width="800" alt="Comb 的 RTL Schematic">
-  <br>
-  Vivado RTL Schematic：四組位元運算 → 兩個加法器 → <code>&lt;=</code> 比較器控制兩個 MUX 排序輸出
-</p>
-
-</details>
-
 ## 驗證
 
-testbench 另外寫了一段計算正確答案的程式（golden model），把全部 65,536 種輸入都跑一遍，逐一和電路的輸出比對。結果全部正確（`ALL 65536 PATTERNS PASS`）。
+自己撰寫測資 `PATTERN.sv`，內含計算正確答案的程式（golden model），把全部 65,536 種輸入都跑一遍，逐一和電路的輸出比對。結果全部正確。
 
-程式：[`tb_Comb.sv`](tb_Comb.sv)
+程式：[`PATTERN.sv`](PATTERN.sv)、[`TESTBENCH.sv`](TESTBENCH.sv)
 
 <p align="center">
   <img src="figures/waveform.jpg" width="800" alt="Comb 的模擬波形">
@@ -54,13 +43,14 @@ Vivado Implementation 後的資源使用量：
 
 ## 執行方式
 
-- 編譯 `Comb.sv`、`tb_Comb.sv`，top module 為 `tb_Comb`。
-- 全部通過時會印出 `===== ALL 65536 PATTERNS PASS =====`。
+- 編譯 `Comb.sv`、`PATTERN.sv`、`TESTBENCH.sv`，top module 為 `TESTBENCH`。
+- 全部通過時會印出 `You have passed all patterns!`。
 
 ## 檔案列表
 
 | 檔案 | 說明 |
 |---|---|
 | [`Comb.sv`](Comb.sv) | 組合邏輯電路設計 |
-| [`tb_Comb.sv`](tb_Comb.sv) | testbench + golden model，窮舉全部輸入 |
-| [`figures/`](figures/) | 方塊圖、RTL Schematic 與模擬波形截圖 |
+| [`TESTBENCH.sv`](TESTBENCH.sv) | 連接 `Comb` 與 `PATTERN` 的 top module |
+| [`PATTERN.sv`](PATTERN.sv) | 自行撰寫的測資與 golden model，窮舉全部輸入 |
+| [`figures/`](figures/) | 方塊圖與模擬波形截圖 |
