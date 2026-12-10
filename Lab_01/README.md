@@ -30,17 +30,6 @@
   <code>in_num0</code>～<code>in_num2</code> = 0、<code>in_num3</code> 遞增時，<code>out_num0</code> = <code>in_num3</code>、<code>out_num1</code> = 15 + <code>in_num3</code>
 </p>
 
-## 實作結果
-
-Vivado Implementation 後的資源使用量：
-
-| 資源 | 使用量 |
-|---|---|
-| LUT | 20 |
-| FF | 0（純組合邏輯） |
-| Latch | 0 |
-| IOB | 26（4 × 4-bit 輸入 + 2 × 5-bit 輸出） |
-
 ## 執行方式
 
 - 編譯 `Comb.sv`、`PATTERN.sv`、`TESTBENCH.sv`，top module 為 `TESTBENCH`。
