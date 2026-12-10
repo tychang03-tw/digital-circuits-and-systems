@@ -1,6 +1,6 @@
-# Lab 02 — 循序邏輯
+# Lab 02 — Timer
 
-可設定目標值的計時器：讀入目標值後開始計數，數到時輸出 `out_valid`。實作時補上方塊圖沒畫到的歸零與 reset 誤觸發處理。
+可設定目標值的計時器：讀入目標值後開始計數，數到時輸出 `out_valid`。
 
 ## 設計
 
@@ -14,7 +14,7 @@
 | 下排 DFF | 存目前計數值（非同步 active-low reset） |
 | Comparator | 計數值等於目標值時輸出 1 |
 
-實作時補上了兩個方塊圖沒畫到的細節：
+實作時特別處理了兩個細節：
 
 - **收到新輸入時 counter 要歸零**，否則會接續上一筆的計數值。
 - **目標值為 0 時不觸發**：reset 後計數值與目標值都是 0，若不加這個條件，`out_valid` 會在還沒收到任何輸入時就誤觸發。
@@ -43,7 +43,7 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 
 | 項目 | 結果 |
 |---|---|
-| FF | 10（目標值、計數值各 5 bit） |
+| FF | 10（`in_reg` 5 bit、`cnt` 5 bit） |
 | Latch | 0 |
 | WNS（setup） | 8.995 ns |
 | WHS（hold） | 0.192 ns |
@@ -53,7 +53,7 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 ## 執行方式
 
 - 編譯 `Timer.sv`、`PATTERN.sv`、`TESTBENCH.sv`，top module 為 `TESTBENCH`。
-- 每筆通過時會印出 `PASS PATTERN NO.xxx`。
+- 全部通過時會印出 `You have passed all patterns!`。
 - 跑 Implementation 時加入約束檔 `timer.xdc`（時脈週期 10 ns）。
 
 ## 檔案列表

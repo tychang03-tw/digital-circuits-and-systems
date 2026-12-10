@@ -1,4 +1,4 @@
-# Lab 01 — 組合邏輯
+# Lab 01 — Combinational Circuit
 
 四個 4-bit 輸入經過位元運算與加法後，比較兩個結果並由小到大輸出。自寫 golden model，**窮舉全部 65,536 種輸入**驗證。
 
