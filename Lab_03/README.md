@@ -25,17 +25,6 @@
   Block Diagram
 </p>
 
-<details>
-<summary>Vivado RTL Schematic</summary>
-
-<p align="center">
-  <img src="figures/schematic.jpg" width="800" alt="Maxmin 的 RTL Schematic">
-  <br>
-  Vivado RTL Schematic：上下兩排各為比較器 + MUX + 暫存器，分別追蹤最大值與最小值；<code>out_max</code> 的 reset 值 0 使用 CLR 腳，<code>out_min</code> 的 reset 值 255 則使用 PRE（preset）腳；左上方的 <code>in_valid_d</code> 與 AND 閘負責產生 <code>out_valid</code>
-</p>
-
-</details>
-
 ## 驗證
 
 用測資 `PATTERN.sv` 隨機產生 1000 組資料（每組 15 個數字），檢查每一組的最大值與最小值是否正確。結果全部正確。
@@ -75,4 +64,4 @@ Vivado Implementation 後的結果（時脈約束 10 ns，即 100 MHz）：
 | [`TESTBENCH.sv`](TESTBENCH.sv) | 連接 `Maxmin` 與 `PATTERN` 的 top module |
 | [`PATTERN.sv`](PATTERN.sv) | 隨機測資與答案檢查 |
 | [`maxmin.xdc`](maxmin.xdc) | 時脈約束（10 ns） |
-| [`figures/`](figures/) | 方塊圖、RTL Schematic 與模擬波形截圖 |
+| [`figures/`](figures/) | 方塊圖與模擬波形截圖 |
